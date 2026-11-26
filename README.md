@@ -77,3 +77,12 @@ task dev
 # This will make `https://squint.loc` resolve to the cloud load balancer on your machine.
 task dev-hosts
 ```
+
+### Cloud resources
+
+AWS resources are defined with [OpenTofu](https://opentofu.org/) in `infrastructure/tofu`: reusable modules in `modules/` and one root module per environment in `environments/`. In development they live in [Floci](https://github.com/floci-io/floci), the AWS emulator in the dev cluster, and tofu state stays local.
+
+```sh
+task tofu-plan
+task tofu-apply  # also after recreating the dev cluster
+```

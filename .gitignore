@@ -12,3 +12,6 @@ models/*/
 .playwright-mcp
 /experiments
 .testmondata*
+.terraform
+*.tfstate
+*.tfstate.backup

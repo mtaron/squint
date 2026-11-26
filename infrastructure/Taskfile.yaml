@@ -126,3 +126,22 @@ tasks:
         - name: ENVIRONMENT
           enum: [development, staging, production]
     cmd: helmfile --environment {{.ENVIRONMENT}} sync --selector name=migrate
+
+  tofu-plan:
+    desc: Plan an environment's OpenTofu root module
+    dir: ./tofu/environments/{{.ENVIRONMENT}}
+    cmds:
+      - tofu init -input=false
+      - tofu plan
+
+  tofu-apply:
+    desc: Apply an environment's OpenTofu root module; rerun after recreating the dev cluster
+    dir: ./tofu/environments/{{.ENVIRONMENT}}
+    cmds:
+      - tofu init -input=false
+      - tofu apply -auto-approve
+
+  tofu-fmt:
+    desc: Format the OpenTofu configuration
+    dir: ./tofu
+    cmd: tofu fmt -recursive

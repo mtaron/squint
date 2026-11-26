@@ -41,4 +41,11 @@ hooks = [
     types_or = ["python", "pyi", "jupyter", "markdown"],
     require_serial = true,
   },
+  {
+    id = "tofu-fmt",
+    name = "tofu fmt",
+    language = "system",
+    entry = "mise exec -- tofu fmt",
+    types = ["terraform"],
+  },
 ]
