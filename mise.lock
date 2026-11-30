@@ -3,13 +3,13 @@
 lockfile_version = 4
 
 [[tools.aws]]
-version = "2.42.2"
+version = "2.42.5"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws."platforms.linux-x64"]
-checksum = "sha256:eb2181c8f391ee63acbadf53b13a80efe8702cbfef6a7da99a57e60631b47665"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.2.zip"
+checksum = "blake3:738a97506bf6008dbcb4d1189985a8bfa9a13ca592bb5fe781544e17a8807dd4"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.42.5.zip"
 
 [[tools."github:floci-io/floci-cli"]]
 version = "1.0.0"
@@ -75,13 +75,13 @@ url = "https://github.com/databus23/helm-diff/releases/download/v3.15.15/helm-di
 url_api = "https://api.github.com/repos/databus23/helm-diff/releases/assets/589788383"
 
 [[tools.helmfile]]
-version = "1.8.5"
+version = "1.8.6"
 backend = "packslip:github.com/helmfile/helmfile"
 specifiers = ["latest"]
 
 [tools.helmfile."platforms.linux-x64"]
-checksum = "sha256:e10344a4e6121689265c8fbe8ce96977b4722a9f953db862014a08b99938c333"
-url = "https://github.com/helmfile/helmfile/releases/download/v1.8.5/helmfile_1.8.5_linux_amd64.tar.gz"
+checksum = "sha256:2018c1c2a9a5f113f298565ad65199bde2a9c8f9b417a5237d998e55a8fd157b"
+url = "https://github.com/helmfile/helmfile/releases/download/v1.8.6/helmfile_1.8.6_linux_amd64.tar.gz"
 signer = "sigstore-oidc:https://github.com/helmfile/helmfile/.github/workflows/releaser.yaml"
 repository_ids = { repository = "474521466" }
 
@@ -118,13 +118,13 @@ url = "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-li
 url_api = "https://api.github.com/repos/kubernetes-sigs/kind/releases/assets/531396433"
 
 [[tools.kubectl]]
-version = "1.37.2"
+version = "1.37.3"
 backend = "aqua:kubernetes/kubernetes/kubectl"
 specifiers = ["latest"]
 
 [tools.kubectl."platforms.linux-x64"]
-checksum = "sha256:c04487523e7aa7d1493f7808174c899db93d7a9cf57531420cd76b9bd415f8f4"
-url = "https://dl.k8s.io/v1.37.2/bin/linux/amd64/kubectl"
+checksum = "sha256:9a1b55af2795b25dd288dbef62387db9b5530087ab918d28c6ad067f2e3cb07c"
+url = "https://dl.k8s.io/v1.37.3/bin/linux/amd64/kubectl"
 
 [[tools.kustomize]]
 version = "5.8.3"
@@ -179,21 +179,21 @@ url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/779077165"
 provenance = "github-attestations"
 
 [[tools.prek]]
-version = "0.5.11"
+version = "0.5.12"
 backend = "aqua:j178/prek"
 specifiers = ["latest"]
 
 [tools.prek."platforms.linux-x64"]
-checksum = "sha256:a4ff4c70aef6f21925aa52b82d0746095fbd66893ac3b053e859f6d3454c16ae"
-url = "https://github.com/j178/prek/releases/download/v0.5.11/prek-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/j178/prek/releases/assets/753780154"
+checksum = "sha256:646c2172a9c8e3b4b33ec803fd027d679ee3319db35a20b53dd2a206f8a15763"
+url = "https://github.com/j178/prek/releases/download/v0.5.12/prek-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/j178/prek/releases/assets/796080983"
 provenance = "github-attestations"
 
 [[tools."pypi:hf"]]
-version = "2.4.0"
+version = "2.5.0"
 backend = "pypi:hf"
 specifiers = ["latest"]
-uv = { path = ".mise/locks/pypi-hf/2.4.0", digest = "sha256:f4d0175bde05ba9d974335957abf8ed8a47511e67bfa1bd78ac60e33728e75c0" }
+uv = { path = ".mise/locks/pypi-hf/2.5.0", digest = "sha256:65881ca9cb8a5c714396be9dcc02b7e6fac9fcb87286d4fc4fb3b05b342caaa4" }
 
 [[tools.python]]
 version = "3.14.4"
@@ -239,25 +239,25 @@ url = "https://github.com/tilt-dev/tilt/releases/download/v0.37.9/tilt.0.37.9.li
 url_api = "https://api.github.com/repos/tilt-dev/tilt/releases/assets/745905350"
 
 [[tools.ty]]
-version = "0.0.109"
+version = "0.0.112"
 backend = "aqua:astral-sh/ty"
 specifiers = ["latest"]
 
 [tools.ty."platforms.linux-x64"]
-checksum = "sha256:38bdf01712a99617af843c0d963ee10fa74d7b2ff91e545c1360909c79bad17b"
-url = "https://github.com/astral-sh/ty/releases/download/0.0.109/ty-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/784695641"
+checksum = "sha256:660b429933023f19f3c02516e58efbcc81745702a235a209030318e0629eaa25"
+url = "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/ty/releases/assets/796733514"
 provenance = "github-attestations"
 
 [[tools.uv]]
-version = "0.13.9"
+version = "0.13.10"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:a7fbaff2b9a271d85c1bdb540941090fd1ce011797b4abeb48e4dcd39c2471d5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/758513954"
+checksum = "sha256:bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885027"
 provenance = "github-attestations"
 
 [[tools.yq]]

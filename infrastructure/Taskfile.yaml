@@ -97,7 +97,7 @@ tasks:
     silent: true
     vars:
       # https://github.com/NVIDIA/dcgm-exporter/releases
-      DCGM_EXPORTER_VERSION: "4.8.4"
+      DCGM_EXPORTER_VERSION: "4.9.0"
       # https://github.com/milvus-io/milvus/releases; keep in step with ./milvus/templates/milvus.yaml
       MILVUS_VERSION: "v3.0.2"
       # https://github.com/temporalio/dashboards/commits/main, since the repo has no releases

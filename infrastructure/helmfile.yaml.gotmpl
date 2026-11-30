@@ -37,7 +37,7 @@ releases:
     namespace: node-feature-discovery
     createNamespace: true
     chart: oci://registry.k8s.io/nfd/charts/node-feature-discovery
-    version: "0.19.0"
+    version: "0.20.1"
     values:
       - worker:
           tolerations:
@@ -417,7 +417,7 @@ releases:
     namespace: gpu-operator
     createNamespace: true
     chart: oci://nvcr.io/nvidia/cloud-native-charts/gpu-operator
-    version: "v26.7.1"
+    version: "v26.7.3"
     needs:
       - node-feature-discovery/node-feature-discovery
       - monitoring/kube-prometheus-stack
