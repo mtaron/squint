@@ -90,7 +90,7 @@ def deploy_worker(app, deploy_dir, set_values=[], port_forwards=[]):
             'rollout.strategy=AllAtOnce',
             'sunset.scaledownDelay=0s',
             'sunset.deleteDelay=5m',
-            'waitForDns=true',
+            'waitForDependencies=true',
         ] + set_values,
     ))
 

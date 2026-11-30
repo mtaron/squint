@@ -10,9 +10,10 @@ env: {}
 # Run under debugpy, listening on debugPort, and restart on source changes
 debug: false
 debugPort: 5678
-# Hold the worker until cluster DNS answers. kind restarts every pod at once on a host reboot,
-# before CoreDNS is ready, and the workers don't retry their startup connections.
-waitForDns: false
+# Hold the worker until Temporal and Postgres accept connections. kind restarts every pod at once
+# on a host reboot, before CoreDNS and the platform are ready, and the workers don't retry their
+# startup connections.
+waitForDependencies: false
 # How long a pod that's being removed has to finish its in-flight activities. Set it to the longest
 # an activity can run, or scaling down and rollouts kill the work and it restarts after a timeout.
 shutdownGracePeriodSeconds: 30

@@ -32,14 +32,29 @@ spec:
             operator: Exists
             effect: NoSchedule
         {{- end }}
-        {{- if .Values.waitForDns }}
+        {{- if .Values.waitForDependencies }}
         initContainers:
-          - name: wait-for-dns
+          - name: wait-for-dependencies
             image: busybox:1.37.0
+            envFrom:
+              - configMapRef:
+                  name: temporal
+              {{- if .Values.postgres.enabled }}
+              - configMapRef:
+                  name: postgres
+              {{- end }}
             command:
               - sh
               - -c
-              - until nslookup kubernetes.default.svc.cluster.local >/dev/null 2>&1; do sleep 1; done
+              - |
+                wait_for() {
+                  echo "waiting for $1:$2"
+                  until nc -z -w 2 "$1" "$2" 2>/dev/null; do sleep 1; done
+                }
+                wait_for "${TEMPORAL_ADDRESS%:*}" "${TEMPORAL_ADDRESS##*:}"
+                {{- if .Values.postgres.enabled }}
+                wait_for "$PGHOST" "$PGPORT"
+                {{- end }}
         {{- end }}
         containers:
           - name: worker
