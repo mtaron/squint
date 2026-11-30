@@ -24,6 +24,13 @@
     });
   }
 
+  // The search field's own clear button, or deleting everything typed, ends the search
+  function endWhenEmptied() {
+    if (draft === "" && query) {
+      navigate("");
+    }
+  }
+
   function submit(event: SubmitEvent) {
     event.preventDefault();
     const next = draft.trim();
@@ -55,6 +62,7 @@
     maxlength={MAX_QUERY_LENGTH}
     autocomplete="off"
     bind:value={draft}
+    oninput={endWhenEmptied}
     onkeydown={clear}
   />
 </form>

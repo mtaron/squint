@@ -64,4 +64,38 @@ describe("SearchBar.svelte", () => {
     });
     expect(pressed).not.toHaveBeenCalled();
   });
+
+  it("ends the search when the field is emptied", async () => {
+    const input = open("https://squint.loc/documents?q=net+revenue");
+
+    await input.fill("");
+
+    expect(app.goto).toHaveBeenCalledExactlyOnceWith("/documents", {
+      reset: false,
+      state: { searched: false },
+    });
+  });
+
+  it("ends the search from the field's clear button", async () => {
+    const input = open("https://squint.loc/documents?q=net+revenue");
+
+    await input.click();
+    const { width, height } = input.element().getBoundingClientRect();
+    await input.click({ position: { x: width - 6, y: height / 2 } });
+
+    await expect.element(input).toHaveValue("");
+    expect(app.goto).toHaveBeenCalledExactlyOnceWith("/documents", {
+      reset: false,
+      state: { searched: false },
+    });
+  });
+
+  it("leaves an empty field alone when nothing was searched", async () => {
+    const input = open("https://squint.loc/documents");
+
+    await input.fill("draft");
+    await input.fill("");
+
+    expect(app.goto).not.toHaveBeenCalled();
+  });
 });
