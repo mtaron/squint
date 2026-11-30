@@ -51,7 +51,6 @@ kind = "latest"
 # cloud tools
 aws = "latest"
 opentofu = "latest"
-terragrunt = "latest"
 "github:floci-io/floci-cli" = "latest"
 
 [env]

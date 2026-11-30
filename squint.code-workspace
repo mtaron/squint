@@ -73,6 +73,7 @@
 			"ms-kubernetes-tools.vscode-kubernetes-tools",
 			"ms-playwright.playwright",
 			"ms-python.python",
+			"OpenTofu.vscode-opentofu",
 			"oxc.oxc-vscode",
 			"svelte.svelte-vscode",
 			"svelte.svelte-vscode",
