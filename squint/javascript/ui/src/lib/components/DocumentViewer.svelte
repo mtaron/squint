@@ -96,7 +96,12 @@
 
 <div class="viewer">
   <header>
-    <h1>{name}</h1>
+    <div class="title">
+      <a class="back" href={resolve("/documents")} aria-label="Back to your documents">
+        <span class="i-ph-arrow-left" aria-hidden="true"></span>
+      </a>
+      <h1>{name}</h1>
+    </div>
     <SearchBar label="Search this document" keepHash="#page={current + 1}" />
     <p>
       Page {(current + 1).toLocaleString(page.data.locale)} of
@@ -204,8 +209,30 @@
     border-bottom: 1px solid var(--rule);
   }
 
-  h1 {
+  .title {
     flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .back {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    font-size: var(--step-1);
+    transition: background-color 160ms var(--ease-out);
+
+    &:hover {
+      background: var(--surface);
+    }
+  }
+
+  h1 {
     font-size: var(--step-1);
     overflow-wrap: anywhere;
   }
@@ -252,7 +279,6 @@
 
   .strip {
     min-height: 0;
-    border-inline-end: 1px solid var(--rule);
   }
 
   .thumbnail {

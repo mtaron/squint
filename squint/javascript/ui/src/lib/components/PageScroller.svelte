@@ -127,6 +127,14 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     contain: strict;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    transition: scrollbar-color 160ms var(--ease-out);
+
+    &:hover,
+    &:focus-within {
+      scrollbar-color: var(--ink-soft) transparent;
+    }
   }
 
   .spacer {
