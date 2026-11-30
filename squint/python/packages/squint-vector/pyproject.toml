@@ -8,7 +8,7 @@ dependencies = [
     "numpy>=2.5.4",
     "opentelemetry-instrumentation-grpc>=0.66b2",
     "pydantic>=2.14.1",
-    "pymilvus>=3.0.2",
+    "pymilvus>=3.0.4",
     "squint-core",
 ]
 

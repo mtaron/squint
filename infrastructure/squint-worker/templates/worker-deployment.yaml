@@ -32,6 +32,15 @@ spec:
             operator: Exists
             effect: NoSchedule
         {{- end }}
+        {{- if .Values.waitForDns }}
+        initContainers:
+          - name: wait-for-dns
+            image: busybox:1.37.0
+            command:
+              - sh
+              - -c
+              - until nslookup kubernetes.default.svc.cluster.local >/dev/null 2>&1; do sleep 1; done
+        {{- end }}
         containers:
           - name: worker
             image: {{ required "image is required" .Values.image }}
