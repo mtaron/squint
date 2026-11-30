@@ -1,17 +1,20 @@
 <script lang="ts">
   import { signInOrUp } from "#lib/auth.remote.ts";
-  import Highlight from "#lib/components/Highlight.svelte";
 
   const { email, _password, name, action } = signInOrUp.fields;
 </script>
 
 <svelte:head>
   <title>Sign in to squint</title>
+  <!-- Browsers carry the fragment across the sign-in redirect; strip it before the router reads the URL -->
+  <script>
+    history.replaceState(history.state, "", location.pathname);
+  </script>
 </svelte:head>
 
 <section>
-  <h1>Welcome to <Highlight>squint</Highlight>.</h1>
-  <p class="lede">Sign in to get back to your documents, or create an account to get started.</p>
+  <h1>Welcome to squint</h1>
+  <p class="lede">Authentication is currently "dev only"; there is no email verification.</p>
 
   <form {...signInOrUp}>
     <label>
